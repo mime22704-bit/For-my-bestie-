@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رسالة بينك لكِ ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-bg-1: #fff2f7;
+      --pink-bg-2: #ffe3ee;
+      --pink-card: #ffffff;
+      --pink-soft: #fff6fa;
+      --pink-border: #f7c8dc;
+      --pink-main: #ec6fa0;
+      --pink-dark: #c93d75;
+      --text-main: #381e2a;
+      --text-soft: #7c5265;
+      --shadow: 0 18px 42px rgba(201, 61, 117, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(155deg, var(--pink-bg-1) 0%, var(--pink-bg-2) 100%);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--pink-card);
+      border: 2px solid var(--pink-border);
+      border-radius: 28px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      background: #ffe6f0;
+      color: var(--pink-dark);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .stop-btn {
+      background: #fff0f6;
+      color: var(--pink-dark);
+      border: 1.5px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stop-btn:hover {
+      background: #ffe1ee;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #ffeaf2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f8a5c2, var(--pink-dark));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pink-dark);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.5;
+      margin-bottom: 18px;
+      color: var(--text-main);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      background: var(--pink-soft);
+      border: 1.5px solid var(--pink-border);
+      color: var(--text-main);
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover {
+      background: #ffe5f0;
+      border-color: var(--pink-main);
+      transform: translateX(-3px);
+    }
+
+    .reaction-box {
+      margin-top: 16px;
+      background: #fff0f6;
+      border: 1.5px solid var(--pink-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--pink-dark);
+      text-align: center;
+      display: none;
+      animation: popIn 0.25s ease;
+    }
+
+    .reaction-box.show {
+      display: block;
+    }
+
+    .next-btn {
+      margin-top: 12px;
+      width: 100%;
+      background: var(--pink-dark);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+
+    .next-btn.show {
+      display: block;
+    }
+
+    .quiz-section.hide {
+      display: none;
+    }
+
+    .final-section {
+      display: none;
+      background: #fff5f9;
+      border: 2px solid #f5b8d2;
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      animation: popIn 0.4s ease;
+    }
+
+    .final-section.show {
+      display: block;
+    }
+
+    .final-badge {
+      display: inline-block;
+      background: #ffd9e8;
+      color: var(--pink-dark);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .final-heading {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--pink-dark);
+      margin-bottom: 14px;
+    }
+
+    .final-body {
+      background: #ffffff;
+      border: 1.5px dashed var(--pink-main);
+      border-radius: 18px;
+      padding: 18px;
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--text-main);
+      white-space: pre-line;
+      margin-bottom: 18px;
+    }
+
+    .restart-btn {
+      background: var(--pink-dark);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--text-soft);
+      text-align: center;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="top-bar">
+      <span class="tag">🌸 بينك &amp; موسيقى</span>
+      <button type="button" class="stop-btn" id="stopMusicBtn">⏹️ إيقاف الصوت</button>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- الأسئلة -->
+    <div class="quiz-section" id="quizSection">
+      <div class="step-title" id="stepTitle">السؤال 1 من 2</div>
+      <h1 id="questionTitle">...</h1>
+      <div class="options" id="optionsBox"></div>
+      <div class="reaction-box" id="reactionBox"></div>
+      <button type="button" class="next-btn" id="nextBtn">الانتقال للتالي ←</button>
+    </div>
+
+    <!-- الرسالة النهائية بلون بينك -->
+    <div class="final-section" id="finalSection">
+      <div class="final-badge">💌 الرسالة النهائية</div>
+      <div class="final-heading" id="finalHeading">رسالتك الخاصة وصلت 🌸</div>
+      <div class="final-body" id="finalBody"></div>
+      <button type="button" class="restart-btn" id="restartBtn">إعادة من البداية</button>
+    </div>
+
+    <div class="status-note" id="statusNote">
+      تأكدِ من رفع: earrings.mp3 ، notion.mp3 ، face.mp3 في المستودع
+    </div>
+  </div>
+
+  <audio id="player" preload="metadata"></audio>
+
+  <script>
+    // عدّلي نص الرسالة النهائية هنا كما تحبين
+    const finalMessageTitle = "رسالتي لكِ 🌸";
+    const finalMessageText =
+      "اكتبي هنا نص الرسالة النهائية الذي تريدين ظهوره في البطاقة البينك.\n" +
+      "يمكنكِ تعديل هذا النص في أي وقت من ملف index.html.";
+
+    const player = document.getElementById("player");
+    const stepTitle = document.getElementById("stepTitle");
+    const questionTitle = document.getElementById("questionTitle");
+    const optionsBox = document.getElementById("optionsBox");
+    const reactionBox = document.getElementById("reactionBox");
+    const nextBtn = document.getElementById("nextBtn");
+    const progressBar = document.getElementById("progressBar");
+    const quizSection = document.getElementById("quizSection");
+    const finalSection = document.getElementById("finalSection");
+    const finalHeading = document.getElementById("finalHeading");
+    const finalBody = document.getElementById("finalBody");
+    const restartBtn = document.getElementById("restartBtn");
+    const stopMusicBtn = document.getElementById("stopMusicBtn");
+    const statusNote = document.getElementById("statusNote");
+
+    let step = 0;
+
+    async function playTrack(fileName, labelText) {
+      try {
+        player.src = fileName;
+        player.currentTime = 0;
+        await player.play();
+        statusNote.textContent = `جاري تشغيل: ${labelText} 🎶`;
+      } catch (e) {
+        statusNote.textContent = `لم يتم العثور على الملف ${fileName} أو لم يُسمح بالتشغيل بعد`;
+      }
+    }
+
+    function stopTrack() {
+      player.pause();
+      statusNote.textContent = "تم إيقاف الصوت";
+    }
+
+    function resetReaction() {
+      reactionBox.classList.remove("show");
+      nextBtn.classList.remove("show");
+      reactionBox.textContent = "";
+    }
+
+    function renderStep() {
+      resetReaction();
+      optionsBox.innerHTML = "";
+
+      if (step === 0) {
+        progressBar.style.width = "10%";
+        stepTitle.textContent = "السؤال 1 من 2";
+        questionTitle.textContent = "اختاري أغنية من الاثنين واسمعيها:";
+
+        const songOptions = [
+          { label: "🎵 Earrings", file: "earrings.mp3", nextStep: 1 },
+          { label: "🎵 Notion", file: "notion.mp3", nextStep: 1 }
+        ];
+
+        songOptions.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.textContent = item.label;
+          btn.addEventListener("click", async () => {
+            await playTrack(item.file, item.label);
+            reactionBox.textContent = "هتحبهم قريبا وهتشوف 🤌🏿";
+            reactionBox.classList.add("show");
+            nextBtn.textContent = "الانتقال للسؤال الثاني ←";
+            nextBtn.classList.add("show");
+            nextBtn.onclick = () => {
+              step = item.nextStep;
+              renderStep();
+            };
+          });
+          optionsBox.appendChild(btn);
+        });
+      } else if (step === 1) {
+        progressBar.style.width = "55%";
+        stepTitle.textContent = "السؤال 2 من 2";
+        questionTitle.textContent = "لو خيروك تحب مصر أو جهنم؟";
+
+        const choices = [
+          {
+            label: "مصر",
+            reply: "ممم اختيار ثاني 👀 جرب/ي تشوف الخيار الثاني بعد",
+            goNext: false
+          },
+          {
+            label: "جهنم",
+            reply: "صح صح",
+            goNext: true
+          }
+        ];
+
+        choices.forEach((choice) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.textContent = choice.label;
+          btn.addEventListener("click", () => {
+            reactionBox.textContent = choice.reply;
+            reactionBox.classList.add("show");
+            if (choice.goNext) {
+              nextBtn.textContent = "افتح الرسالة النهائية 💌";
+              nextBtn.classList.add("show");
+              nextBtn.onclick = () => {
+                openFinalMessage();
+              };
+            } else {
+              nextBtn.classList.remove("show");
+            }
+          });
+          optionsBox.appendChild(btn);
+        });
+      }
+    }
+
+    async function openFinalMessage() {
+      progressBar.style.width = "100%";
+      quizSection.classList.add("hide");
+      finalHeading.textContent = finalMessageTitle;
+      finalBody.textContent = finalMessageText;
+      finalSection.classList.add("show");
+      await playTrack("face.mp3", "I Thought I Saw Your Face Today");
+    }
+
+    stopMusicBtn.addEventListener("click", stopTrack);
+
+    restartBtn.addEventListener("click", () => {
+      stopTrack();
+      step = 0;
+      finalSection.classList.remove("show");
+      quizSection.classList.remove("hide");
+      renderStep();
+    });
+
+    renderStep();
+  </script>
+</body>
+  </html>
+  
